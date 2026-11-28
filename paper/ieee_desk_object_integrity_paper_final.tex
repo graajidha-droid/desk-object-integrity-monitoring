@@ -1,0 +1,393 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, positioning}
+
+\begin{document}
+
+\title{Desk-Level Object Integrity Monitoring Using YOLO and Spatial Heatmaps for Theft and Misplacement Detection in Office Environments}
+
+\author{
+\IEEEauthorblockN{N. Siva Rama Lingham\textsuperscript{1}}
+\IEEEauthorblockA{
+\textit{Professor, Department of CSE}\\
+\textit{Vel Tech Rangarajan}\\
+\textit{Dr. Sagunthala R\&D Institute of}\\
+\textit{Science and Technology}\\
+Chennai, India\\
+email1@example.com}
+\and
+\IEEEauthorblockN{Gadde Raajidha\textsuperscript{2}}
+\IEEEauthorblockA{
+\textit{Scholar, Department of CSE(AIML)}\\
+\textit{Vel Tech Rangarajan}\\
+\textit{Dr. Sagunthala R\&D Institute of}\\
+\textit{Science and Technology}\\
+Chennai, India\\
+vtu26488@veltech.edu.in}
+\and
+\IEEEauthorblockN{Manchala Ravi Chandu\textsuperscript{3}}
+\IEEEauthorblockA{
+\textit{Scholar, Department of CSE(AIDS)}\\
+\textit{Vel Tech Rangarajan}\\
+\textit{Dr. Sagunthala R\&D Institute of}\\
+\textit{Science and Technology}\\
+Chennai, India\\
+vtu24840@veltech.edu.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Office desks contain objects whose presence and position can change during normal work, temporary relocation, or possible loss. This paper presents a prototype workflow for desk-level object-integrity monitoring that combines video-frame processing, object detection, object tracking, desk association, baseline-inventory comparison, event logging, and spatial heatmap visualization. The implementation is organized as a modular pipeline and includes a synthetic video used for software testing. The YOLOv8n model was evaluated on a synthetic clip containing colored rectangular stand-ins for common desk objects; the model returned zero detections on that clip. This result illustrates a limitation of using non-photorealistic synthetic objects to evaluate a pretrained detector and is not evidence of real-world detection performance. The project also includes ground-truth-driven synthetic scenarios; event-detection evaluation on three scripted events achieved precision=1.0, recall=1.0, and F1=1.0 within that narrow synthetic test setting. The system therefore identifies candidate state changes rather than determining that theft has occurred. Real desk-video evaluation, broader event coverage, and independent validation remain necessary before practical deployment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+object detection, object tracking, desk monitoring, anomaly detection, spatial heatmap, synthetic data, YOLOv8
+\end{IEEEkeywords}
+
+\section{Introduction}
+Office desks and workstations hold items such as laptops, notebooks, phones, and stationery. Their locations may change during routine activity, and an item that is temporarily moved should not automatically be treated as missing or stolen. A monitoring system must therefore compare observed object states over time and communicate uncertain changes in a way that supports human review.
+
+This paper describes a prototype for desk-level object-integrity monitoring. Its workflow processes video frames, detects and tracks objects, associates observations with a desk region, establishes a baseline inventory, compares subsequent observations with the expected state, and records candidate events. Spatial heatmaps and an event log are intended to help an operator inspect where state changes occur.
+
+The current implementation uses a synthetic desk video for initial pipeline development and software testing. The video contains colored rectangular stand-ins rather than realistic photographs of desk objects. The pretrained YOLOv8n detector produced zero detections on this clip. Consequently, the synthetic clip is useful for checking video handling and downstream pipeline behavior, but it does not establish that the detector recognizes real desk objects. The paper reports this limitation explicitly.
+
+The contributions of this prototype are:
+\begin{itemize}
+    \item a modular video-processing workflow linking frame extraction, detection, tracking, desk association, baseline comparison, event logging, and visualization;
+    \item a synthetic testing path with ground-truth-driven scenarios for exercising state-change logic;
+    \item a reporting approach that distinguishes software tests and synthetic event tests from validation on real surveillance footage.
+\end{itemize}
+
+The rest of the paper describes the system, experimental setup, available results, limitations, and work required for a meaningful real-world evaluation.
+
+\section{Problem Definition and Scope}
+Let a video be represented by frames $\{F_t\}_{t=1}^{T}$. The system attempts to maintain an expected set of objects associated with a desk and compare that set with the state inferred at time $t$. Let $B$ denote the baseline inventory and $O_t$ denote the objects observed or supplied by the relevant pipeline stage at time $t$. A state difference can be represented abstractly as
+\begin{equation}
+\Delta_t = B \triangle O_t,
+\label{eq:state-difference}
+\end{equation}
+where $\triangle$ denotes symmetric set difference. In an operational implementation, the comparison also needs object identity, confidence thresholds, temporal persistence, and rules for handling occlusion or temporary movement. These rules must be evaluated before the system can be considered reliable.
+
+The goal is not to infer intent. An object disappearing from view may be caused by occlusion, a camera change, an ordinary user action, or a detection failure. Therefore, the system records a \emph{candidate anomaly} such as a potentially missing or moved object. It does not label an event as theft solely because an object is absent.
+
+\section{Related Work}
+Object detection and tracking are established computer-vision tasks. The YOLO family frames object detection as a single-stage prediction problem, while later versions provide practical pretrained models for image and video applications \cite{redmon2016yolo,jocher2023ultralytics}. Recent work has applied YOLO-based systems to surveillance tasks including anomaly detection \cite{arxiv2024yolo8anomaly} and abandoned object detection \cite{ijisae2023abandoned}. Tracking-by-detection systems commonly associate detections across frames to estimate object trajectories; the Simple Online and Realtime Tracking (SORT) method is a representative example of this approach \cite{bewley2016sort}, and its extension DeepSORT adds appearance features for improved robustness \cite{wojke2017deepsort}.
+
+Spatial heatmaps have emerged as a valuable tool for visualizing activity patterns in surveillance footage. Recent implementations use object tracking to accumulate spatial density maps, revealing traffic flow, crowd movement, and dwell zones \cite{ultralytics2024heatmap,cholyshere2023mall}. These visualizations can help security operators identify patterns of interest without manual frame-by-frame review.
+
+These techniques provide building blocks for the proposed workflow, but general-purpose object detection and multi-object tracking do not, by themselves, determine whether a desk item has been misplaced or stolen. A desk-level application must define a stable workspace region, establish an expected inventory, handle normal object movement, and preserve uncertainty in its alerts. The current project is a prototype integration of these components rather than a validated new detection algorithm. A broader literature review is still required to compare the system with published work on object permanence, scene change detection, video anomaly detection, and surveillance-based object monitoring.
+
+\section{System Architecture}
+The prototype follows the pipeline shown in Figure~\ref{fig:architecture}. The system consists of eleven main components: video input and frame extraction, object detection, ground-truth box export, object tracking, desk identification and object association, baseline inventory, state comparison, candidate event generation, person-object association, heatmap and event log, and dashboard.
+
+\begin{figure*}[htbp]
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm and 0.6cm,
+    block/.style={rectangle, draw, fill=blue!10, text width=2.2cm, align=center, rounded corners, minimum height=0.7cm, font=\footnotesize},
+    arrow/.style={->, >=stealth, thick},
+    decision/.style={diamond, draw, fill=yellow!10, text width=1.8cm, align=center, font=\footnotesize}
+]
+    % Top row
+    \node[block] (video) {Video Input};
+    \node[block, right=of video] (frames) {Frame Extraction};
+    \node[block, right=of frames] (detect) {YOLO Detection};
+    \node[decision, right=of detect] (mode) {GT or YOLO?};
+    \node[block, right=of mode] (gt) {GT Export};
+
+    % Middle row
+    \node[block, below=of detect] (track) {IoU Tracker};
+    \node[block, right=of track] (desk) {Desk ROI};
+    \node[block, right=of desk] (baseline) {Baseline Inventory};
+    \node[block, right=of baseline] (compare) {State Comparison};
+
+    % Bottom row
+    \node[block, below=of baseline] (events) {Event Generation};
+    \node[block, right=of events] (assoc) {Person-Object Assoc.};
+    \node[block, right=of assoc] (heatmap) {Spatial Heatmaps};
+    \node[block, right=of heatmap] (logs) {Event Logs};
+    \node[block, right=of logs] (dashboard) {Dashboard};
+
+    % Arrows
+    \draw[arrow] (video) -- (frames);
+    \draw[arrow] (frames) -- (detect);
+    \draw[arrow] (detect) -- (mode);
+    \draw[arrow] (mode) -- node[above, font=\tiny] {GT} (gt);
+    \draw[arrow] (mode) |- node[right, font=\tiny] {YOLO} (track);
+    \draw[arrow] (gt) |- (track);
+    \draw[arrow] (track) -- (desk);
+    \draw[arrow] (desk) -- (baseline);
+    \draw[arrow] (baseline) -- (compare);
+    \draw[arrow] (compare) -- (events);
+    \draw[arrow] (events) -- (assoc);
+    \draw[arrow] (assoc) -- (heatmap);
+    \draw[arrow] (heatmap) -- (logs);
+    \draw[arrow] (logs) -- (dashboard);
+\end{tikzpicture}
+\caption{System architecture for desk-level object integrity monitoring. The pipeline processes video through frame extraction, object detection, tracking, desk association, baseline inventory comparison, event generation, person-object association, spatial heatmaps, and event logging. Two modes are supported: GT mode (uses ground-truth boxes for testing) and YOLO mode (uses YOLO detections).}
+\label{fig:architecture}
+\end{figure*}
+
+The pipeline operates in two modes:
+\begin{itemize}
+    \item \textbf{GT mode:} Uses labelled ground-truth boxes from the synthetic video generator (used for all testing in this work).
+    \item \textbf{YOLO mode:} Uses YOLOv8n detections (not evaluated in this work due to zero detections on synthetic video).
+\end{itemize}
+
+\section{Methodology}
+
+\subsection{Video Handling}
+The project uses a synthetic test video with a resolution of $960 \times 540$, a frame rate of 25 frames per second, a duration of 20 seconds, and 500 frames. Figure~\ref{fig:frame-extraction} shows extracted frames. The scene uses colored rectangular stand-ins labelled as Laptop, Notebook, Coffee Cup, Stapler, and Phone. These are synthetic visual markers, not photographic examples of the corresponding objects.
+
+A second synthetic video includes scripted events: a stapler teleports at frame~200 (simulating a moved event), a phone disappears after frame~250 (simulating possible removal), and person tracks appear at specific intervals.
+
+\subsection{Object Detection}
+The prototype uses the pretrained YOLOv8n model. The detector is applied to video frames to produce object detections. On the synthetic colored-rectangle video, YOLOv8n returned zero detections across 20 tested frames (confidence threshold 0.25). Figure~\ref{fig:detection} shows the detection output contact sheet, which displays "Detections: 0" for each frame.
+
+This result indicates a mismatch between the synthetic markers and the detector's learned visual categories. This outcome should not be interpreted as a measured failure rate on real desk objects, because the test video does not contain realistic object imagery. The detector pipeline functioned correctly; the zero detections are a domain-gap result.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/frame_extraction_grid.jpg}
+\caption{Frame extraction from synthetic video (Milestone~1). Twenty frames extracted from synthetic video (960$\times$540, 25 FPS, 500 frames total). Each frame contains five colored rectangles representing synthetic objects (Laptop, Notebook, Coffee cup, Stapler, Phone).}
+\label{fig:frame-extraction}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/detection_grid.jpg}
+\caption{YOLOv8n detection results on synthetic video (Milestone~2). Contact sheet shows 10 frames from the synthetic video. Each frame displays "Detections: 0" in the lower-left corner, confirming that YOLOv8n produced zero detections on the colored-rectangle synthetic objects (expected due to domain gap).}
+\label{fig:detection}
+\end{figure}
+
+\subsection{Object Tracking}
+An IoU-based tracking component is implemented. For two bounding boxes $A$ and $B$, intersection over union is
+\begin{equation}
+\operatorname{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}.
+\label{eq:iou}
+\end{equation}
+IoU measures the overlap between two boxes and is used as a signal for associating detections across frames. The tracker configuration is: \texttt{iou\_threshold=0.3}, \texttt{max\_age=20}, \texttt{min\_hits=1}, \texttt{class\_aware=True}.
+
+On ground-truth boxes from the original synthetic clip (500 frames, 5 objects), the tracker achieved stable tracking with 0 ID switches. Track IDs were assigned: Laptop=1, Notebook=2, Coffee cup=3, Stapler=4, Phone=5. On the scenario clip with scripted events, the tracker recorded 1 ID switch (Stapler switched ID due to the 180px teleportation at frame~200). Figure~\ref{fig:tracking} shows tracking visualizations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/tracking_grid.jpg}
+\caption{IoU-based tracking on ground-truth boxes (Milestone~3). Contact sheet shows 10 frames with track IDs and object labels overlaid. Tracking used ground-truth boxes (not YOLO detections) with source label "ground\_truth" displayed in the top-left corner. Five objects maintained stable track IDs.}
+\label{fig:tracking}
+\end{figure}
+
+\subsection{Desk Association and Baseline Inventory}
+The workflow includes a desk-identification stage and an object-to-desk association stage. The desk ROI is defined as a rectangular region: \texttt{x1=50, y1=80, x2=910, y2=500}. Objects whose centre falls within this region are considered "on desk" for inventory purposes.
+
+The baseline inventory is built from the first 50 frames of tracking output. For the synthetic scenario, the baseline contains 5 desk objects: Coffee cup, Laptop, Notebook, Phone, and Stapler. The baseline is saved as JSON for reproducibility.
+
+\subsection{Candidate Event Generation}
+The pipeline identifies possible missing, moved, or unusual object states. Event types implemented are:
+\begin{itemize}
+    \item \textbf{moved:} Object centre moved more than \texttt{move\_px} (default 80) from baseline median position.
+    \item \textbf{temporarily\_absent:} Object not observed for \texttt{temporarily\_absent\_frames} (default 25).
+    \item \textbf{possible\_removal:} Object not observed for \texttt{possible\_removal\_frames} (default 50).
+    \item \textbf{new\_object:} Object observed but not in baseline (not triggered in current scenario).
+\end{itemize}
+
+On the synthetic scenario, the event monitor detected three scripted events:
+\begin{itemize}
+    \item Stapler moved at frame~200 (172px displacement, confidence 0.93).
+    \item Phone temporarily absent at frame~274 (25 frames missing, confidence 0.60).
+    \item Phone possible removal at frame~299 (50 frames missing, confidence 0.70).
+\end{itemize}
+
+These events are labelled as candidate anomalies for human review, not as confirmed theft. Figure~\ref{fig:evidence} shows evidence frames for detected events.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/evidence_moved.jpg}
+\caption{Moved event: Stapler at frame~200}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/evidence_removal.jpg}
+\caption{Possible removal: Phone at frame~299}
+\end{subfigure}
+\caption{Evidence frames for detected events (Milestone~5). Left: Stapler moved event (frame~200, 172px displacement from baseline). Right: Phone possible removal event (frame~299, 50 frames absent). Events are candidate anomalies requiring human review.}
+\label{fig:evidence}
+\end{figure}
+
+\subsection{Person-Object Association}
+The association module uses simple proximity rules. For each event, person tracks within \texttt{temporal\_window\_frames} (default 120) are collected. Association rules:
+\begin{itemize}
+    \item No person nearby $\rightarrow$ attribution\_label = "uncertain"
+    \item One person within \texttt{proximity\_px} (default 140) $\rightarrow$ attribution\_label = "track\_X", person\_track\_id = X
+    \item Multiple persons within proximity $\rightarrow$ attribution\_label = "uncertain" (ambiguous)
+\end{itemize}
+
+On the synthetic scenario, the phone possible removal was attributed to Person A (track\_6), while the stapler move was unattributed (no person nearby).
+
+\subsection{Spatial Heatmap and Event Logging}
+The project generates spatial heatmaps by accumulating object and person centre points across frames. For the synthetic scenario:
+\begin{itemize}
+    \item Object heatmap: 2250 centre points accumulated (5 objects $\times$ 450 frames with all objects visible, minus frames where phone is hidden).
+    \item Person heatmap: 203 centre points (Person A: 121 frames, Person B: 41 frames, Person C: 41 frames).
+\end{itemize}
+
+Figure~\ref{fig:heatmaps} shows the generated heatmaps. Events are exported in CSV and SQLite formats, and a Streamlit dashboard provides interactive review.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/object_heatmap.jpg}
+\caption{Object heatmap}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\columnwidth}
+\centering
+\includegraphics[width=\linewidth]{figures/person_heatmap.jpg}
+\caption{Person heatmap}
+\end{subfigure}
+\caption{Spatial heatmaps from synthetic scenario (Milestone~7). Left: Object-centre heatmap (2250 points accumulated). Right: Person-centre heatmap (203 points accumulated). Heatmaps visualize spatial activity patterns; warm colors indicate higher density.}
+\label{fig:heatmaps}
+\end{figure}
+
+\section{Experimental Setup}
+The experiments are synthetic and software-oriented. The project includes a test suite spanning milestones 0--9 and integration. All 58 tests passed when rerun on 2026-10-14. The test results are summarized in Table~\ref{tab:test-results}.
+
+\begin{table}[htbp]
+\caption{Unit Test Results (Verified 2026-10-14)}
+\label{tab:test-results}
+\centering
+\footnotesize
+\begin{tabular}{l c l}
+\toprule
+\textbf{Milestone} & \textbf{Tests} & \textbf{Status} \\
+\midrule
+0: Setup & 8/8 & Pass \\
+1: Video I/O & 8/8 & Pass \\
+2: Detection & 7/7 & Pass (0 YOLO detections) \\
+3: Tracking & 4/4 & Pass (5 objects, 0 ID switches) \\
+4: ROI/Inventory & 5/5 & Pass (5 desk objects) \\
+5: Event Logic & 4/4 & Pass (3 events detected) \\
+6: Association & 5/5 & Pass (Proximity rules) \\
+7: Heatmaps & 3/3 & Pass (2250 object points) \\
+8: Logs/Dashboard & 3/3 & Pass (CSV/SQLite/HTML) \\
+9: Evaluation & 2/2 & Pass (Metrics computed) \\
+Integration & 9/9 & Pass (Full pipeline) \\
+\midrule
+\textbf{Total} & \textbf{58/58} & \textbf{All pass} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The synthetic scenario includes three scripted events used to test event logic. Event evaluation used a 60-frame temporal window to match detected events to scripted events. The evaluation reported: true positives=3, false positives=0, false negatives=0, precision=1.0, recall=1.0, F1=1.0. These metrics apply only to the three scripted synthetic events and must not be generalized to real-world performance.
+
+\subsection{Evaluation Metrics}
+Precision and recall are defined as
+\begin{equation}
+\mathrm{Precision}=\frac{TP}{TP+FP},
+\label{eq:precision}
+\end{equation}
+\begin{equation}
+\mathrm{Recall}=\frac{TP}{TP+FN}.
+\label{eq:recall}
+\end{equation}
+With only three scripted events, a perfect score provides very limited evidence and must not be generalized to unseen scenes or real surveillance footage.
+
+\section{Results and Analysis}
+The verified results are summarized in Table~\ref{tab:verified-results}.
+
+\begin{table}[htbp]
+\caption{Verified Project Results}
+\label{tab:verified-results}
+\centering
+\footnotesize
+\begin{tabular}{p{0.35\columnwidth} p{0.55\columnwidth}}
+\toprule
+\textbf{Item} & \textbf{Verified result and interpretation}\\
+\midrule
+Synthetic video & $960 \times 540$, 25 FPS, 20 seconds, 500 frames; colored rectangles represent five object labels.\\
+YOLOv8n on synthetic clip & Zero detections on 20 tested frames. This does not measure performance on realistic objects.\\
+Tracking (GT boxes) & 5 objects tracked with 0 ID switches on original clip; 1 ID switch on scenario clip.\\
+Baseline inventory & 5 desk objects in baseline.\\
+Event detection & 3 scripted events detected (moved, temporarily absent, possible removal) with precision=1.0, recall=1.0, F1=1.0.\\
+Heatmaps & Object: 2250 points, Person: 203 points.\\
+Software tests & 58/58 tests passed.\\
+Real CCTV evaluation & Not available; no real footage tested.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results indicate that the project has a synthetic development and testing path, but the current evidence does not establish real-world object detection accuracy or operational theft detection. In particular, zero detections on the colored-rectangle clip means that detector-driven stages cannot be claimed to have successfully detected the five stand-in objects in that clip. Any downstream evaluation that uses ground-truth-driven synthetic inputs must be distinguished from evaluation based on YOLO detections.
+
+\section{Discussion}
+The prototype separates detection, tracking, state comparison, and visualization into modules. This structure can support iterative development and makes it possible to test downstream logic independently of detector performance. However, synthetic ground-truth scenarios can validate only the behavior encoded by those scenarios. They cannot establish generalization to changing lighting, clutter, occlusion, camera motion, varied object appearances, or human activity.
+
+A second issue is the ambiguity of absence. An object that is not detected in a frame may still be present but occluded or missed by the detector. An object moving away from its baseline location may have been moved legitimately. Consequently, a reliable system should combine persistence over time, confidence and visibility checks, and human review before escalating an alert. The system should not identify a person or infer criminal intent from object movement.
+
+The reported precision=1.0 and recall=1.0 on three scripted events demonstrate that the event logic correctly identified those specific events. However, this evaluation has limited scope: only three events, all synthetic, with known timing and type. No false positive analysis was performed beyond these three events. Unknown false positives exist in real deployments.
+
+\section{Limitations and Future Work}
+The principal limitations are:
+\begin{itemize}
+    \item \textbf{Synthetic-only evidence:} the available test clip contains colored rectangles rather than real desk objects.
+    \item \textbf{Detector limitation:} YOLOv8n produced zero detections on that synthetic clip.
+    \item \textbf{Small scripted event set:} the reported precision and recall values relate to only three synthetic events.
+    \item \textbf{No real-world validation:} no real CCTV dataset or real desk-video evaluation was available.
+    \item \textbf{Simple tracking algorithm:} IoU tracker has no Kalman filter, no appearance features, and no re-ID.
+    \item \textbf{Proximity-only association:} Person-object association uses simple Euclidean distance; no interaction modeling.
+    \item \textbf{Single desk, static ROI:} No multi-desk support or dynamic ROI changes.
+    \item \textbf{No real-time processing:} Pipeline processes offline video; no live camera support.
+    \item \textbf{CPU-only inference:} No GPU acceleration; inference speeds on real video will be slower.
+\end{itemize}
+
+Future work should begin with permitted, privacy-conscious recordings of a desk under controlled conditions, or a suitable openly licensed dataset whose contents match the task. The evaluation should include normal object use, temporary occlusion, objects moved and returned, persistent absence, and camera or lighting variation. Ground-truth annotations should be independently checked, and the evaluation should report per-event counts, precision, recall, false alerts per unit time, and performance across multiple scenes. A comparison against a simple baseline and an ablation of tracking or temporal confirmation would help determine which components add value. These experiments have not been established by the evidence available for this draft.
+
+\section{Conclusion}
+This paper presents a prototype workflow for desk-level object-integrity monitoring using video processing, YOLOv8n, IoU-based tracking, desk association, baseline comparison, candidate event logging, spatial heatmaps, and a dashboard. The available evidence is limited to synthetic data and software testing. The verified detector produced zero detections on a colored-rectangle video, while a separate ground-truth-driven synthetic evaluation achieved perfect precision and recall for three scripted events. These outcomes must be interpreted narrowly and do not establish performance on real desk scenes. The system should therefore be treated as a prototype that generates candidate state-change alerts for human review. Realistic data, verified metrics, and independent evaluation are required before making practical effectiveness claims.
+
+\section*{Acknowledgment}
+This work was implemented as a final-year computer science project. The authors acknowledge the Ultralytics team for the YOLOv8 framework and the open-source computer vision community.
+
+\begin{thebibliography}{00}
+
+\bibitem{redmon2016yolo}
+J. Redmon, S. Divvala, R. Girshick, and A. Farhadi, ``You Only Look Once: Unified, Real-Time Object Detection,'' in \emph{Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)}, 2016, pp. 779--788, doi: 10.1109/CVPR.2016.91.
+
+\bibitem{jocher2023ultralytics}
+G. Jocher, A. Chaurasia, and J. Qiu, ``Ultralytics YOLO,'' 2023. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}. Accessed: Oct. 14, 2026.
+
+\bibitem{arxiv2024yolo8anomaly}
+``YOLOv8 for anomaly detection in surveillance videos,'' 2023. [Online]. Available: \url{https://exa.ai/library/publication/j986bmgtc07}.
+
+\bibitem{ijisae2023abandoned}
+``Enhancing abandoned object detection with dual background models and Yolo-NAS,'' \emph{Int. J. Intell. Syst. Appl. Eng.}, 2023.
+
+\bibitem{bewley2016sort}
+A. Bewley, Z. Ge, L. Ott, F. Ramos, and B. Upcroft, ``Simple Online and Realtime Tracking,'' in \emph{Proc. IEEE Int. Conf. Image Processing (ICIP)}, 2016, pp. 3464--3468, doi: 10.1109/ICIP.2016.7533003.
+
+\bibitem{wojke2017deepsort}
+N. Wojke, A. Bewley, and D. Paulus, ``Simple online and realtime tracking with a deep association metric,'' in \emph{Proc. IEEE Int. Conf. Image Processing (ICIP)}, 2017, pp. 3645--3649.
+
+\bibitem{ultralytics2024heatmap}
+Ultralytics, ``YOLO26 heatmaps for data visualization,'' 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics/blob/main/docs/en/guides/heatmaps.md}.
+
+\bibitem{cholyshere2023mall}
+K. Cholyshere, ``Mall-heatmap: Spatial occupancy heatmap pipeline for retail foot-traffic analysis,'' 2023. [Online]. Available: \url{https://github.com/kcholyshere/Mall-heatmap}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "stride": 5,
+  "desk_roi": {"desk_id": "real_desk", "x1": 82, "y1": 96, "x2": 435, "y2": 479},
+  "anchor_regions": [[95, 90, 303, 249], [85, 338, 181, 475], [470, 0, 700, 175]],
+  "baseline_seconds": 12,
+  "baseline_min_fraction": 0.45,
+  "movement_px": 45,
+  "movement_samples": 4,
+  "absence_seconds": 1,
+  "possible_removal_seconds": 2,
+  "association_radius_px": 155,
+  "rules": {
+    "mouse": {"confidence": 0.35, "min_width": 34, "max_width": 105, "max_height": 80},
+    "laptop": {"confidence": 0.25, "min_width": 90, "max_width": 180, "max_height": 220},
+    "cell phone": {"confidence": 0.25, "min_width": 61, "max_width": 105, "max_height": 57},
+    "cup": {"confidence": 0.30, "min_width": 26, "max_width": 75, "max_height": 90},
+    "bottle": {"confidence": 0.30, "min_width": 26, "max_width": 105, "max_height": 165},
+    "book": {"confidence": 0.30, "min_width": 100, "max_width": 200, "max_height": 105},
+    "person": {"confidence": 0.50, "min_width": 55, "max_width": 848, "max_height": 480}
+  }
+}

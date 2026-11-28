@@ -1,0 +1,12 @@
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\frames\real_desk_demo\.yolo\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+  [DETECTOR] Loading model: C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\yolov8n.pt  (downloads automatically if not cached)
+  [DETECTOR] Model ready. Classes: 80  Task: detect
+Reviewed 60 sampled frames
+Reviewed 120 sampled frames
+Reviewed 180 sampled frames
+Reviewed 240 sampled frames
+Reviewed 300 sampled frames
+Reviewed 360 sampled frames
+Saved 1267 track observations and 14 alerts to C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\frames\real_desk_demo

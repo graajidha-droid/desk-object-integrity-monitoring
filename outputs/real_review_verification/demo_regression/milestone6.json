@@ -1,0 +1,77 @@
+{
+  "milestone": 6,
+  "tests": [
+    {
+      "name": "No person -> uncertain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "One nearby person -> track id",
+      "passed": true,
+      "detail": "track_7"
+    },
+    {
+      "name": "Two nearby people -> uncertain",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone removal has a person track nearby",
+      "passed": true,
+      "detail": "track_6"
+    },
+    {
+      "name": "Stapler move attribution uncertain (no nearby person)",
+      "passed": true,
+      "detail": "Centre moved 172px from baseline (threshold 80px). No person track nearby; person attribution uncertain."
+    }
+  ],
+  "events": [
+    {
+      "frame_index": 200,
+      "desk_id": "desk_1",
+      "object_class": "stapler",
+      "object_name": "Stapler",
+      "event_type": "moved",
+      "track_id": 7,
+      "event_confidence": 0.9301816476792101,
+      "note": "Centre moved 172px from baseline (threshold 80px). No person track nearby; person attribution uncertain.",
+      "evidence_cx": 519,
+      "evidence_cy": 378,
+      "person_track_id": null,
+      "attribution_confidence": 0.0,
+      "attribution_label": "uncertain"
+    },
+    {
+      "frame_index": 274,
+      "desk_id": "desk_1",
+      "object_class": "cell phone",
+      "object_name": "Phone",
+      "event_type": "temporarily_absent",
+      "track_id": null,
+      "event_confidence": 0.6,
+      "note": "Not observed for 25 frames (may be occlusion). One person track (ID 6, Person A) within 25px. Association is evidence for review, not identity or guilt.",
+      "evidence_cx": 609,
+      "evidence_cy": 412,
+      "person_track_id": 6,
+      "attribution_confidence": 0.85,
+      "attribution_label": "track_6"
+    },
+    {
+      "frame_index": 299,
+      "desk_id": "desk_1",
+      "object_class": "cell phone",
+      "object_name": "Phone",
+      "event_type": "possible_removal",
+      "track_id": null,
+      "event_confidence": 0.7,
+      "note": "Not observed for 50 frames. Review evidence; not proof of theft. One person track (ID 6, Person A) within 25px. Association is evidence for review, not identity or guilt.",
+      "evidence_cx": 609,
+      "evidence_cy": 412,
+      "person_track_id": 6,
+      "attribution_confidence": 0.85,
+      "attribution_label": "track_6"
+    }
+  ]
+}

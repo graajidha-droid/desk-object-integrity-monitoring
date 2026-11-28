@@ -1,0 +1,72 @@
+{
+  "milestone": 5,
+  "tests": [
+    {
+      "name": "Moved stapler detected",
+      "passed": true,
+      "detail": "{('Stapler', 'moved'), ('Phone', 'temporarily_absent'), ('Phone', 'possible_removal')}"
+    },
+    {
+      "name": "Phone temporarily_absent detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Phone possible_removal detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Events are labelled not as theft",
+      "passed": true,
+      "detail": "{'possible_removal', 'moved', 'temporarily_absent'}"
+    }
+  ],
+  "events": [
+    {
+      "frame_index": 200,
+      "desk_id": "desk_1",
+      "object_class": "stapler",
+      "object_name": "Stapler",
+      "event_type": "moved",
+      "track_id": 7,
+      "event_confidence": 0.9301816476792101,
+      "note": "Centre moved 172px from baseline (threshold 80px).",
+      "evidence_cx": 519,
+      "evidence_cy": 378,
+      "person_track_id": null,
+      "attribution_confidence": 0.0,
+      "attribution_label": "uncertain"
+    },
+    {
+      "frame_index": 274,
+      "desk_id": "desk_1",
+      "object_class": "cell phone",
+      "object_name": "Phone",
+      "event_type": "temporarily_absent",
+      "track_id": null,
+      "event_confidence": 0.6,
+      "note": "Not observed for 25 frames (may be occlusion).",
+      "evidence_cx": 609,
+      "evidence_cy": 412,
+      "person_track_id": null,
+      "attribution_confidence": 0.0,
+      "attribution_label": "uncertain"
+    },
+    {
+      "frame_index": 299,
+      "desk_id": "desk_1",
+      "object_class": "cell phone",
+      "object_name": "Phone",
+      "event_type": "possible_removal",
+      "track_id": null,
+      "event_confidence": 0.7,
+      "note": "Not observed for 50 frames. Review evidence; not proof of theft.",
+      "evidence_cx": 609,
+      "evidence_cy": 412,
+      "person_track_id": null,
+      "attribution_confidence": 0.0,
+      "attribution_label": "uncertain"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+test_desk_filter_rejects_wrong_sizes_and_alternative_label (tests.test_real_review.ReviewTests.test_desk_filter_rejects_wrong_sizes_and_alternative_label) ... ok
+test_registration_uses_static_features (tests.test_real_review.ReviewTests.test_registration_uses_static_features) ... ok
+test_repeated_baseline_and_two_return_cycles (tests.test_real_review.ReviewTests.test_repeated_baseline_and_two_return_cycles) ... ok
+test_spatial_and_temporal_multi_person_gating (tests.test_real_review.ReviewTests.test_spatial_and_temporal_multi_person_gating) ... ok
+test_tracker_recovers_id_after_short_gap_and_displacement (tests.test_real_review.ReviewTests.test_tracker_recovers_id_after_short_gap_and_displacement) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.603s
+
+OK

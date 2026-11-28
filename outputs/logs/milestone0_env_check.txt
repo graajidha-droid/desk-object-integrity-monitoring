@@ -1,0 +1,56 @@
+
+============================================================
+  SYSTEM INFORMATION
+============================================================
+  Date/time    : 2026-10-13 18:41:26
+  OS           : Windows 11 AMD64
+  Python path  : C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\venv\Scripts\python.exe
+  Python ver   : 3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]
+
+============================================================
+  GPU / CUDA
+============================================================
+  torch.cuda.is_available() : False
+  Running on CPU only (Intel Iris Xe — expected for this machine).
+  Use yolov8n or yolov8s for acceptable CPU speed.
+
+============================================================
+  PACKAGE IMPORT CHECKS
+============================================================
+  ✅  opencv-python                              version 5.0.0
+  ✅  numpy                                      version 2.5.4
+  ✅  pandas                                     version 3.0.6
+  ✅  matplotlib                                 version 3.11.2
+  ✅  Pillow                                     version 12.3.0
+  ✅  streamlit                                  version 1.65.0
+  ✅  ultralytics                                version 8.4.176
+  ✅  torch (auto-installed by ultralytics)      version 2.14.1+cpu
+  ✅  pytest                                     version 9.1.1
+
+============================================================
+  PROJECT FOLDER STRUCTURE
+============================================================
+  ✅  dir   configs
+  ✅  dir   data/raw
+  ✅  dir   data/processed
+  ✅  dir   data/annotations
+  ✅  dir   src
+  ✅  dir   tests
+  ✅  dir   outputs/frames
+  ✅  dir   outputs/event_evidence
+  ✅  dir   outputs/heatmaps
+  ✅  dir   outputs/logs
+  ✅  dir   experiments/configs
+  ✅  dir   experiments/results
+  ✅  dir   paper/figures
+  ✅  dir   paper/tables
+  ✅  file  README.md
+  ✅  file  requirements.txt
+  ✅  file  .gitignore
+  ✅  file  data/README.md
+
+============================================================
+  SUMMARY
+============================================================
+  ✅  All packages imported successfully.
+  ✅  Milestone 0 PASSED — ready to proceed to Milestone 1.

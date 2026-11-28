@@ -1,0 +1,62 @@
+{
+  "milestone": 2,
+  "timestamp": "2026-10-14T11:49:54.133048",
+  "model": "yolov8n",
+  "conf_threshold": 0.25,
+  "tests": [
+    {
+      "name": "Model loads without error",
+      "passed": true,
+      "detail": "yolov8n"
+    },
+    {
+      "name": "COCO model has 80 classes",
+      "passed": true,
+      "detail": "found 80"
+    },
+    {
+      "name": "detect_frame() returns a list",
+      "passed": true,
+      "detail": "0 detection(s) on synth_000000.jpg"
+    },
+    {
+      "name": "Detection objects have valid fields",
+      "passed": true,
+      "detail": "OK"
+    },
+    {
+      "name": "annotate_frame() same shape, original unchanged",
+      "passed": true,
+      "detail": "shape=(540, 960, 3), unmodified=True"
+    },
+    {
+      "name": "Annotated image saved for every input frame",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "name": "All annotated images are readable",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "detection_summary": {
+    "frames_processed": 20,
+    "total_detections": 0,
+    "frames_with_zero": 20,
+    "class_counts": {},
+    "conf_min": null,
+    "conf_max": null,
+    "conf_mean": null
+  },
+  "limitation_notes": [
+    "The synthetic video contains plain coloured rectangles, NOT real objects.",
+    "YOLOv8n was trained on real COCO photographs. Low/zero detections on",
+    "  synthetic rectangles are EXPECTED and do NOT indicate a code bug.",
+    "Detection performance on real desk footage will differ significantly.",
+    "COCO supports 80 classes; some office items (sticky notes, ID cards)",
+    "  are not in COCO and will never be detected by this pretrained model.",
+    "Detection alone does NOT identify object state changes or security events.",
+    "  Event classification is handled in Milestone 5."
+  ]
+}

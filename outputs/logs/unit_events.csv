@@ -1,0 +1,2 @@
+video_id,frame_index,desk_id,object_class,object_name,event_type,track_id,event_confidence,person_track_id,attribution_confidence,attribution_label,evidence_frame,note
+unit.mp4,10,desk_1,stapler,Stapler,moved,1,0.8,,0.0,uncertain,C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\event_evidence\event_moved_Stapler_000010.jpg,unit test

@@ -1,0 +1,30 @@
+{
+  "milestone": 4,
+  "tests": [
+    {
+      "name": "ROI loads from config",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Point on desk is inside ROI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Point above desk edge is outside ROI",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Baseline has 5 desk objects",
+      "passed": true,
+      "detail": "['Coffee cup', 'Laptop', 'Notebook', 'Phone', 'Stapler']"
+    },
+    {
+      "name": "Inventory JSON saved",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

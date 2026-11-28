@@ -1,0 +1,53 @@
+
+  MILESTONE 3 - TRACKING (ground-truth boxes)
+  [PASS]  Tracker produced live tracks  (max_live=5)
+  [PASS]  GT objects keep a stable ID (slow motion)  (extra_ids=0 per_object=[('Laptop', 1), ('Notebook', 1), ('Coffee cup', 1), ('Stapler', 1), ('Phone', 1)])
+  [PASS]  Track visualisations saved  (20 files)
+  [PASS]  Contact sheet written  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\milestone3_track_grid.jpg)
+  [LOG] C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\milestone3_results.json
+
+  MILESTONE 4 - DESK ROI AND BASELINE INVENTORY
+  [PASS]  ROI loads from config
+  [PASS]  Point on desk is inside ROI
+  [PASS]  Point above desk edge is outside ROI
+  [PASS]  Baseline has 5 desk objects  (['Coffee cup', 'Laptop', 'Notebook', 'Phone', 'Stapler'])
+  [PASS]  Inventory JSON saved
+
+  MILESTONE 5 - OBJECT STATE EVENTS (synthetic GT)
+  [PASS]  Moved stapler detected  ({('Stapler', 'moved'), ('Phone', 'temporarily_absent'), ('Phone', 'possible_removal')})
+  [PASS]  Phone temporarily_absent detected
+  [PASS]  Phone possible_removal detected
+  [PASS]  Events are labelled not as theft  ({'possible_removal', 'moved', 'temporarily_absent'})
+
+  MILESTONE 6 - PERSON-OBJECT ASSOCIATION
+  [PASS]  No person -> uncertain
+  [PASS]  One nearby person -> track id  (track_7)
+  [PASS]  Two nearby people -> uncertain
+  [PASS]  Phone removal has a person track nearby  (track_6)
+  [PASS]  Stapler move attribution uncertain (no nearby person)  (Centre moved 172px from baseline (threshold 80px). No person track nearby; person attribution uncertain.)
+
+  MILESTONE 7 - SPATIAL HEATMAPS
+  [PASS]  Object heatmap readable
+  [PASS]  Person heatmap saved
+  [PASS]  Object centres were accumulated  (n=2250)
+
+  MILESTONE 8 - EVENT LOGS
+  [PASS]  CSV written
+  [PASS]  SQLite written
+  [PASS]  Dashboard module imports
+
+  MILESTONE 9 - EVALUATION (synthetic GT)
+  [PASS]  Tracking consistency computed  (switches=1)
+  [PASS]  Scripted events have recall > 0  ({"tp": 3, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0})
+
+  INTEGRATION - GT SCENARIO PIPELINE
+  [PASS]  Scenario video exists  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\data\raw\synthetic_desk_scenario.mp4)
+  [PASS]  Output exists: heatmap_objects  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\integration\outputs\heatmaps\object_heatmap_gt_scenario.jpg)
+  [PASS]  Output exists: heatmap_persons  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\integration\outputs\heatmaps\person_heatmap_gt_scenario.jpg)
+  [PASS]  Output exists: events_csv  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\integration\outputs\logs\events_gt_scenario.csv)
+  [PASS]  Output exists: events_sqlite  (C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\integration\outputs\logs\events_gt_scenario.sqlite)
+  [PASS]  Track frames saved  (n=20)
+  [PASS]  Evidence frames saved  (n=3)
+  [PASS]  Pipeline reports GT source
+  [PASS]  At least one event logged  (['moved', 'possible_removal', 'temporarily_absent'])
+2026-11-21 22:49:05.235 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.

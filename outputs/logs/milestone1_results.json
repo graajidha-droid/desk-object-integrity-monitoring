@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-10-13T21:41:43.899885",
+  "tests": [
+    {
+      "name": "Video file exists",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\data\\raw\\synthetic_desk_test.mp4"
+    },
+    {
+      "name": "Video opened by OpenCV",
+      "passed": true,
+      "detail": "960x540 @ 25.0 FPS"
+    },
+    {
+      "name": "Resolution correct",
+      "passed": true,
+      "detail": "960x540 (expected 960x540)"
+    },
+    {
+      "name": "FPS correct",
+      "passed": true,
+      "detail": "25.00 (expected 25)"
+    },
+    {
+      "name": "Duration correct",
+      "passed": true,
+      "detail": "20.00s (expected ~20s)"
+    },
+    {
+      "name": "Frame count correct",
+      "passed": true,
+      "detail": "20 saved (expected ~20)"
+    },
+    {
+      "name": "All saved frames are valid JPEGs",
+      "passed": true,
+      "detail": "invalid=0, wrong_size=0"
+    },
+    {
+      "name": "Frame filenames follow pattern synth_NNNNNN.jpg",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "frames_saved": [
+    "outputs\\frames\\synth_000000.jpg",
+    "outputs\\frames\\synth_000025.jpg",
+    "outputs\\frames\\synth_000050.jpg",
+    "outputs\\frames\\synth_000075.jpg",
+    "outputs\\frames\\synth_000100.jpg",
+    "outputs\\frames\\synth_000125.jpg",
+    "outputs\\frames\\synth_000150.jpg",
+    "outputs\\frames\\synth_000175.jpg",
+    "outputs\\frames\\synth_000200.jpg",
+    "outputs\\frames\\synth_000225.jpg",
+    "outputs\\frames\\synth_000250.jpg",
+    "outputs\\frames\\synth_000275.jpg",
+    "outputs\\frames\\synth_000300.jpg",
+    "outputs\\frames\\synth_000325.jpg",
+    "outputs\\frames\\synth_000350.jpg",
+    "outputs\\frames\\synth_000375.jpg",
+    "outputs\\frames\\synth_000400.jpg",
+    "outputs\\frames\\synth_000425.jpg",
+    "outputs\\frames\\synth_000450.jpg",
+    "outputs\\frames\\synth_000475.jpg"
+  ],
+  "meta": {
+    "width": 960,
+    "height": 540,
+    "fps": 25.0,
+    "frame_count": 500,
+    "duration_s": 20.0,
+    "fourcc": "FMP4"
+  }
+}

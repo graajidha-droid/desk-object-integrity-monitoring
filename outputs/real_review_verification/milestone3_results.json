@@ -1,0 +1,43 @@
+{
+  "milestone": 3,
+  "note": "Tracker input = synthetic GT boxes, not YOLO.",
+  "tests": [
+    {
+      "name": "Tracker produced live tracks",
+      "passed": true,
+      "detail": "max_live=5"
+    },
+    {
+      "name": "GT objects keep a stable ID (slow motion)",
+      "passed": true,
+      "detail": "extra_ids=0 per_object=[('Laptop', 1), ('Notebook', 1), ('Coffee cup', 1), ('Stapler', 1), ('Phone', 1)]"
+    },
+    {
+      "name": "Track visualisations saved",
+      "passed": true,
+      "detail": "20 files"
+    },
+    {
+      "name": "Contact sheet written",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\real_review_verification\\milestone3_track_grid.jpg"
+    }
+  ],
+  "id_hist": {
+    "Laptop": [
+      1
+    ],
+    "Notebook": [
+      2
+    ],
+    "Coffee cup": [
+      3
+    ],
+    "Stapler": [
+      4
+    ],
+    "Phone": [
+      5
+    ]
+  }
+}

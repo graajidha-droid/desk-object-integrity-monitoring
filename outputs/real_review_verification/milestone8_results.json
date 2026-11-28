@@ -1,0 +1,20 @@
+{
+  "milestone": 8,
+  "tests": [
+    {
+      "name": "CSV written",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "SQLite written",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Dashboard module imports",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

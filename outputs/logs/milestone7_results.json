@@ -1,0 +1,20 @@
+{
+  "milestone": 7,
+  "tests": [
+    {
+      "name": "Object heatmap readable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Person heatmap saved",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Object centres were accumulated",
+      "passed": true,
+      "detail": "n=2250"
+    }
+  ]
+}

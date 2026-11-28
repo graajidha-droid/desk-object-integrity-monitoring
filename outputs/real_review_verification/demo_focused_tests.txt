@@ -1,0 +1,12 @@
+test_class_can_wait_longer_for_possible_removal (tests.test_real_review.ReviewTests.test_class_can_wait_longer_for_possible_removal) ... ok
+test_desk_filter_rejects_wrong_sizes_and_alternative_label (tests.test_real_review.ReviewTests.test_desk_filter_rejects_wrong_sizes_and_alternative_label) ... ok
+test_phone_locator_requires_dark_rectangular_shape (tests.test_real_review.ReviewTests.test_phone_locator_requires_dark_rectangular_shape) ... ok
+test_registration_uses_static_features (tests.test_real_review.ReviewTests.test_registration_uses_static_features) ... ok
+test_repeated_baseline_and_two_return_cycles (tests.test_real_review.ReviewTests.test_repeated_baseline_and_two_return_cycles) ... ok
+test_spatial_and_temporal_multi_person_gating (tests.test_real_review.ReviewTests.test_spatial_and_temporal_multi_person_gating) ... ok
+test_tracker_recovers_id_after_short_gap_and_displacement (tests.test_real_review.ReviewTests.test_tracker_recovers_id_after_short_gap_and_displacement) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.593s
+
+OK

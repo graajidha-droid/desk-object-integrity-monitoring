@@ -1,0 +1,67 @@
+
+============================================================
+  MILESTONE 2 - YOLO OBJECT DETECTION TESTS
+============================================================
+
+  Loading yolov8n...
+Creating new Ultralytics Settings v0.0.8 file  
+View Ultralytics Settings with 'yolo settings' or at 'C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\frames\real_desk_demo_verified\.yolo\Ultralytics\settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings.
+  [DETECTOR] Loading model: yolov8n.pt  (downloads automatically if not cached)
+  [DETECTOR] Model ready. Classes: 80  Task: detect
+  [PASS]  Model loads without error  (yolov8n)
+  [PASS]  COCO model has 80 classes  (found 80)
+  [INFO]  First 10 classes: ['person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat', 'traffic light']
+  [PASS]  detect_frame() returns a list  (0 detection(s) on synth_000000.jpg)
+  [PASS]  Detection objects have valid fields  (OK)
+  [PASS]  annotate_frame() same shape, original unchanged  (shape=(540, 960, 3), unmodified=True)
+
+  Running detection on 20 frames...
+  [PASS]  Annotated image saved for every input frame  (20/20)
+  [PASS]  All annotated images are readable
+
+============================================================
+  DETECTION SUMMARY
+============================================================
+  Frames processed    : 20
+  Total detections    : 0
+  Frames with 0 dets  : 20 / 20
+  Classes detected    : (none)
+
+============================================================
+  LIMITATION NOTES (IMPORTANT)
+============================================================
+  [NOTE]  The synthetic video contains plain coloured rectangles, NOT real objects.
+  [NOTE]  YOLOv8n was trained on real COCO photographs. Low/zero detections on
+  [NOTE]    synthetic rectangles are EXPECTED and do NOT indicate a code bug.
+  [NOTE]  Detection performance on real desk footage will differ significantly.
+  [NOTE]  COCO supports 80 classes; some office items (sticky notes, ID cards)
+  [NOTE]    are not in COCO and will never be detected by this pretrained model.
+  [NOTE]  Detection alone does NOT identify object state changes or security events.
+  [NOTE]    Event classification is handled in Milestone 5.
+
+  Building 10-frame annotated grid...
+  [GRID]  Annotated grid -> C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\demo_regression\detection_grid.jpg
+
+============================================================
+  [PASS]  7/7 tests passed - Milestone 2 complete.
+============================================================
+
+  [LOG]   JSON log -> C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\demo_regression\milestone2.json
+  [DIR]   Annotated frames -> C:\Users\raaji\OneDrive\Desktop\IEEE PROJECT\outputs\real_review_verification\demo_regression\annotated
+  [GRID]  detection_grid.jpg
+
+
+  MILESTONE 5 - OBJECT STATE EVENTS (synthetic GT)
+  [PASS]  Moved stapler detected  ({('Phone', 'temporarily_absent'), ('Stapler', 'moved'), ('Phone', 'possible_removal')})
+  [PASS]  Phone temporarily_absent detected
+  [PASS]  Phone possible_removal detected
+  [PASS]  Events are labelled not as theft  ({'moved', 'possible_removal', 'temporarily_absent'})
+
+  MILESTONE 6 - PERSON-OBJECT ASSOCIATION
+  [PASS]  No person -> uncertain
+  [PASS]  One nearby person -> track id  (track_7)
+  [PASS]  Two nearby people -> uncertain
+  [PASS]  Phone removal has a person track nearby  (track_6)
+  [PASS]  Stapler move attribution uncertain (no nearby person)  (Centre moved 172px from baseline (threshold 80px). No person track nearby; person attribution uncertain.)
+Exit codes M2/M5/M6: [0, 0, 0]

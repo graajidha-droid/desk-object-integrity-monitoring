@@ -1,0 +1,30 @@
+# Office Object Monitoring — Python Dependencies
+# Milestone 0 — verified baseline
+# Use: pip install -r requirements.txt
+# Python version: 3.13.x (recommended); tested on 3.13.7
+# Hardware: CPU-only (Intel Iris Xe Graphics — no CUDA)
+# Date locked: 2026-10-13
+
+# ── Core Computer Vision ──────────────────────────────────────────────────────
+opencv-python>=4.10.0          # video I/O, frame extraction, drawing, heatmap
+numpy>=1.26.0                  # array operations
+
+# ── Object Detection ──────────────────────────────────────────────────────────
+ultralytics>=8.3.0             # YOLOv8/v11 detection + built-in ByteTrack
+# Note: ultralytics pulls torch automatically (CPU build on this machine)
+
+# ── Data Handling ─────────────────────────────────────────────────────────────
+pandas>=2.2.0                  # event log tables, CSV export
+
+# ── Visualisation ─────────────────────────────────────────────────────────────
+matplotlib>=3.9.0              # heatmaps, charts, figures for paper
+
+# ── Dashboard ─────────────────────────────────────────────────────────────────
+streamlit>=1.38.0              # review dashboard (Milestone 8)
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# SQLite3 is built into Python's standard library — no extra install needed
+
+# ── Dev / Testing ─────────────────────────────────────────────────────────────
+pytest>=8.3.0                  # unit tests
+Pillow>=10.4.0                 # image save/load helpers

@@ -1,0 +1,3 @@
+2026-11-22 10:31:43.028 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Demo loads, event filter and mouse evidence pass
+Synthetic run switch passes

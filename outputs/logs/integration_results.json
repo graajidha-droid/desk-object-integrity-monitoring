@@ -1,0 +1,90 @@
+{
+  "milestone": "integration",
+  "tests": [
+    {
+      "name": "Scenario video exists",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\data\\raw\\synthetic_desk_scenario.mp4"
+    },
+    {
+      "name": "Output exists: heatmap_objects",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\heatmaps\\object_heatmap_gt_scenario.jpg"
+    },
+    {
+      "name": "Output exists: heatmap_persons",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\heatmaps\\person_heatmap_gt_scenario.jpg"
+    },
+    {
+      "name": "Output exists: events_csv",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\logs\\events_gt_scenario.csv"
+    },
+    {
+      "name": "Output exists: events_sqlite",
+      "passed": true,
+      "detail": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\logs\\events_gt_scenario.sqlite"
+    },
+    {
+      "name": "Track frames saved",
+      "passed": true,
+      "detail": "n=20"
+    },
+    {
+      "name": "Evidence frames saved",
+      "passed": true,
+      "detail": "n=3"
+    },
+    {
+      "name": "Pipeline reports GT source",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "At least one event logged",
+      "passed": true,
+      "detail": "['moved', 'possible_removal', 'temporarily_absent']"
+    }
+  ],
+  "summary": {
+    "mode": "gt",
+    "frames_processed": 500,
+    "n_unique_tracks": 9,
+    "n_events": 3,
+    "event_types": [
+      "moved",
+      "possible_removal",
+      "temporarily_absent"
+    ],
+    "outputs": {
+      "track_frames": [
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000000.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000025.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000050.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000075.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000100.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000125.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000150.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000175.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000200.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000225.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000250.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000275.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000300.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000325.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000350.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000375.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000400.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000425.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000450.jpg",
+        "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\frames\\tracks_gt_scenario\\track_000475.jpg"
+      ],
+      "heatmap_objects": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\heatmaps\\object_heatmap_gt_scenario.jpg",
+      "heatmap_persons": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\heatmaps\\person_heatmap_gt_scenario.jpg",
+      "events_csv": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\logs\\events_gt_scenario.csv",
+      "events_sqlite": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\logs\\events_gt_scenario.sqlite",
+      "pipeline_json": "C:\\Users\\raaji\\OneDrive\\Desktop\\IEEE PROJECT\\outputs\\logs\\pipeline_gt_scenario.json"
+    }
+  }
+}

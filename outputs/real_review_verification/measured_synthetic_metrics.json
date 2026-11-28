@@ -1,0 +1,85 @@
+{
+  "tracking": {
+    "data": "synthetic_ground_truth_boxes",
+    "not_yolo": true,
+    "frames": 500,
+    "matched_observations": 2453,
+    "total_id_switches": 1,
+    "per_object": {
+      "Laptop": {
+        "observations": 500,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Notebook": {
+        "observations": 500,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Coffee cup": {
+        "observations": 500,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Stapler": {
+        "observations": 500,
+        "unique_ids": 2,
+        "id_switches": 1
+      },
+      "Phone": {
+        "observations": 250,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Person A": {
+        "observations": 121,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Person B": {
+        "observations": 41,
+        "unique_ids": 1,
+        "id_switches": 0
+      },
+      "Person C": {
+        "observations": 41,
+        "unique_ids": 1,
+        "id_switches": 0
+      }
+    }
+  },
+  "mean_iou": {
+    "mean_iou": 1.0,
+    "n": 2453,
+    "data": "synthetic_ground_truth_boxes"
+  },
+  "events": {
+    "data": "synthetic_scripted_events",
+    "tp": 3,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "details": [
+      {
+        "gt": "E1",
+        "matched": true
+      },
+      {
+        "gt": "E2a",
+        "matched": true
+      },
+      {
+        "gt": "E2",
+        "matched": true
+      }
+    ],
+    "note": "Metrics are for the synthetic scenario only. Not real-world performance."
+  },
+  "yolo_synthetic": {
+    "yolo_on_synth_desk_test_20_frames": 0,
+    "source": "outputs/logs/milestone2_results.json",
+    "note": "Cannot compute detection mAP: no real annotated CCTV in this repo."
+  }
+}

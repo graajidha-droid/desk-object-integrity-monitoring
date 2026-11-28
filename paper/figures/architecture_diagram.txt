@@ -1,0 +1,88 @@
+# System Architecture Diagram (Conceptual Illustration)
+
+This is a textual representation of the pipeline architecture. For the actual paper,
+this should be converted to a proper diagram using TikZ or an external drawing tool.
+
+┌─────────────────────────────────────────────────────────────────┐
+│                        Video Input                               │
+│                   (CCTV / Synthetic Video)                       │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     Frame Extraction                             │
+│              (960×540 @ 25 FPS → 20 sample frames)              │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │                 │
+                    ▼                 ▼
+┌──────────────────────────┐  ┌──────────────────────────────┐
+│  YOLOv8n Object Detection │  │ Ground-Truth Box Exporter   │
+│   (Pretrained COCO model)  │  │ (Synthetic video generator)  │
+│  Result: 0 detections on   │  │ Result: Known GT boxes       │
+│  synthetic colored rects   │  │ (used for pipeline testing)  │
+└──────────┬─────────────────┘  └──────────┬───────────────────┘
+           │                                │
+           └──────────────┬─────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│              IoU-Based Multi-Object Tracker                      │
+│    (iou_threshold=0.3, max_age=20, class_aware=True)           │
+│         Result: Stable track IDs for objects/persons            │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│         Desk ROI & Object-to-Desk Association                  │
+│     (Rectangular ROI: x1=50, y1=80, x2=910, y2=500)          │
+│        Result: Objects classified as "on desk" or not           │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │                 │
+                    ▼                 ▼
+┌──────────────────────────┐  ┌──────────────────────────────┐
+│    Baseline Inventory     │  │    Event Monitor             │
+│  (First 50 frames used)   │  │  (Compare current vs baseline)│
+│   Result: 5 desk objects  │  │  Event types: moved,         │
+│   (Laptop, Notebook, etc.)│  │  temporarily_absent,        │
+└──────────┬─────────────────┘  │  possible_removal, new_object│
+           │                  └──────────┬───────────────────┘
+           │                             │
+           └──────────────┬──────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│              Person-Object Association                            │
+│      (Proximity-based: proximity_px=140, temporal_window=120)   │
+│     Result: Events attributed to nearby person tracks or        │
+│              marked as "uncertain"                                │
+└────────────────────────────┬────────────────────────────────────┘
+                             │
+                    ┌────────┴────────┐
+                    │                 │
+                    ▼                 ▼
+┌──────────────────────────┐  ┌──────────────────────────────┐
+│    Spatial Heatmaps       │  │      Event Logging            │
+│  (Centre-point accumulation│  │  (CSV + SQLite formats)       │
+│   object: 2250 points)    │  │  Result: Structured event   │
+│   person: 203 points)     │  │         records for review    │
+└──────────┬─────────────────┘  └──────────┬───────────────────┘
+           │                                │
+           └──────────────┬─────────────────┘
+                          │
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    Dashboard & Visualization                     │
+│          (Streamlit web app + Static HTML export)                │
+│    Result: Interactive review interface with events, heatmaps,   │
+│                     and evidence frames                          │
+└─────────────────────────────────────────────────────────────────┘
+
+NOTE: This is a conceptual architecture illustration. All components are
+implemented in the source code (src/ directory). The pipeline operates in
+two modes: GT mode (uses ground-truth boxes, used for all testing) and
+YOLO mode (uses YOLO detections, not evaluated due to zero detections
+on synthetic video).

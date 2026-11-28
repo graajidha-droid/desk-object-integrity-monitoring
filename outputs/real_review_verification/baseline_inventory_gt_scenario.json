@@ -1,0 +1,77 @@
+{
+  "desk_id": "desk_1",
+  "built_from_frames": 50,
+  "source": "ground_truth",
+  "items": [
+    {
+      "class_name": "laptop",
+      "name": "Laptop",
+      "track_id": 1,
+      "cx": 254,
+      "cy": 187,
+      "bbox": [
+        154,
+        122,
+        354,
+        252
+      ],
+      "desk_id": "desk_1"
+    },
+    {
+      "class_name": "book",
+      "name": "Notebook",
+      "track_id": 2,
+      "cx": 476,
+      "cy": 283,
+      "bbox": [
+        416,
+        203,
+        536,
+        363
+      ],
+      "desk_id": "desk_1"
+    },
+    {
+      "class_name": "cup",
+      "name": "Coffee cup",
+      "track_id": 3,
+      "cx": 697,
+      "cy": 192,
+      "bbox": [
+        662,
+        147,
+        732,
+        237
+      ],
+      "desk_id": "desk_1"
+    },
+    {
+      "class_name": "stapler",
+      "name": "Stapler",
+      "track_id": 4,
+      "cx": 347,
+      "cy": 383,
+      "bbox": [
+        297,
+        358,
+        397,
+        408
+      ],
+      "desk_id": "desk_1"
+    },
+    {
+      "class_name": "cell phone",
+      "name": "Phone",
+      "track_id": 5,
+      "cx": 595,
+      "cy": 402,
+      "bbox": [
+        563,
+        342,
+        628,
+        462
+      ],
+      "desk_id": "desk_1"
+    }
+  ]
+}

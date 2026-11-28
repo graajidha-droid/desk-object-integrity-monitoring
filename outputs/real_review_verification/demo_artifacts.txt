@@ -1,0 +1,3 @@
+cell phone moved 18.9 1.0
+mouse possible_removal 21.18 1.0
+Verified 31 annotated frames, eight evidence images, three heatmaps, and matching CSV/SQLite rows.
